@@ -22,7 +22,7 @@ export const loginUser = async (
 
     const response =
         await axios.post(
-            `${API}/api/users/login`,
+            `${API}/api/auth/login`,
             loginData
         );
 

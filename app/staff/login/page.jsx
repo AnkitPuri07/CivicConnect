@@ -23,7 +23,7 @@ export default function StaffLoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await axios.post(`${API}/api/staff/login`, {
+      const response = await axios.post(`${API}/api/auth/login`, {
         email,
         password,
       });

@@ -91,16 +91,18 @@ const [authLoading, setAuthLoading] = useState(true);
 
     try {
       const token = localStorage.getItem("jwt_token");
+      const payload = new URLSearchParams();
+      payload.append("complaintTitle", formData.title);
+      payload.append("complaintDescription", formData.description);
+      payload.append("complaintLocation", formData.location);
+      payload.append("complaintCategory", formData.category);
+
           const response = await axios.post(
           `${API}/api/users/complaints`,
-          {
-            complaintTitle: formData.title,
-            complaintDescription: formData.description,
-           complaintLocation: formData.location,
-            complaintCategory: formData.category,
-          },
+          payload,
           {
             headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
               Authorization: `Bearer ${token}`,
             },
           }

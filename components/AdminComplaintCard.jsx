@@ -67,8 +67,8 @@ export function AdminComplaintCard({
 
     try {
       await axios.put(
-        `${API}/api/admin/complaints/${complaint.complaintId}/assign/${selectedStaff}`,
-        {},
+        `${API}/api/admin/complaints/${complaint.complaintId}/assign`,
+        { staffId: Number(selectedStaff) },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("admin_token")}`,

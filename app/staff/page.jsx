@@ -44,7 +44,7 @@ export default function StaffPage() {
 
     try {
       const response = await axios.get(
-        `${API}/api/staff/${id}/assignedComplaints`,
+        `${API}/api/staff/assignedComplaints`,
         {
           headers: {
             Authorization: `Bearer ${staffToken}`,
@@ -235,7 +235,6 @@ export default function StaffPage() {
                     >
                       <StaffComplaintCard
                         complaint={complaint}
-                        staffId={staffId}
                         onStatusUpdate={handleStatusUpdate}
                       />
                     </motion.div>

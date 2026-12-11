@@ -13,7 +13,7 @@ const statusColors = {
   RESOLVED: "status-resolved",
 };
 
-export function StaffComplaintCard({ complaint, staffId, onStatusUpdate }) {
+export function StaffComplaintCard({ complaint, onStatusUpdate }) {
   const [selectedStatus, setSelectedStatus] = useState(
     complaint.complaintStatus || "ASSIGNED"
   );
@@ -27,11 +27,15 @@ export function StaffComplaintCard({ complaint, staffId, onStatusUpdate }) {
     setIsUpdatingStatus(true);
 
     try {
+      const formData = new URLSearchParams();
+      formData.append("status", selectedStatus);
+
       await axios.put(
-        `${API}/api/staff/${staffId}/complaints/${complaint.id}/status?status=${selectedStatus}`,
-        {},
+        `${API}/api/staff/status/${complaint.id}`,
+        formData,
         {
           headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
             Authorization: `Bearer ${localStorage.getItem("staff_token")}`,
           },
         }

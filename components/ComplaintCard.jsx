@@ -45,16 +45,18 @@ export function ComplaintCard({ complaint, onUpdate, onDelete }) {
   try {
     const token = localStorage.getItem("jwt_token");
 
+    const payload = new URLSearchParams();
+    payload.append("complaintTitle", editData.title);
+    payload.append("complaintDescription", editData.description);
+    payload.append("complaintCategory", editData.category);
+    payload.append("complaintLocation", editData.location);
+
     const response = await axios.put(
       `${API}/api/users/complaints/${complaint.complaintId}`,
-      {
-        complaintTitle: editData.title,
-        complaintDescription: editData.description,
-        complaintCategory: editData.category,
-        complaintLocation: editData.location,
-      },
+      payload,
       {
         headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
           Authorization: `Bearer ${token}`,
         },
       }

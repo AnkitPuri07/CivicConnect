@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await axios.post(`${API}/api/admin/login`, {
+      const response = await axios.post(`${API}/api/auth/login`, {
         email,
         password,
       });

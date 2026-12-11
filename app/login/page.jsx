@@ -29,7 +29,7 @@ export default function LoginPage() {
     }
 
     try {
-      const response = await axios.post(`${API}/api/users/login`, { email, password });
+      const response = await axios.post(`${API}/api/auth/login`, { email, password });
       const { token, user } = response.data;
 
       if (token) {
