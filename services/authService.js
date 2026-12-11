@@ -13,7 +13,7 @@ export const registerUser = async (
             userData
         );
 
-    return response.data;
+    return response.data.data;
 };
 
 export const loginUser = async (
@@ -26,5 +26,5 @@ export const loginUser = async (
             loginData
         );
 
-    return response.data;
+    return response.data.data;
 };

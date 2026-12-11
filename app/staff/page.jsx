@@ -52,7 +52,7 @@ export default function StaffPage() {
         }
       );
 
-      setComplaints(Array.isArray(response.data) ? response.data : []);
+      setComplaints(Array.isArray(response.data?.data) ? response.data.data : []);
     } catch (err) {
       setError("Failed to load assigned complaints. Please try again.");
       console.error("Fetch complaints error:", err);

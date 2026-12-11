@@ -64,7 +64,7 @@ export function ComplaintCard({ complaint, onUpdate, onDelete }) {
 
     toast.success("Complaint updated successfully");
 
-    onUpdate(response.data);
+    onUpdate(response.data?.data);
 
     setIsEditing(false);
   } catch (err) {

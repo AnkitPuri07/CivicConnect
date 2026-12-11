@@ -43,7 +43,7 @@ export default function TrackPage() {
         }
       );
 
-      setComplaints(Array.isArray(response.data) ? response.data : []);
+      setComplaints(Array.isArray(response.data?.data) ? response.data.data : []);
     } catch (err) {
       console.error("Backend fetch error:", err);
       setError("Failed to load complaints");

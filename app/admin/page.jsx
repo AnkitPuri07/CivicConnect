@@ -54,7 +54,7 @@ export default function AdminPage() {
           },
         }
       );
-      setComplaints(Array.isArray(response.data) ? response.data : []);
+      setComplaints(Array.isArray(response.data?.data) ? response.data.data : []);
     } catch (err) {
       console.error(err);
       setError("Failed to load complaints.");
@@ -76,7 +76,7 @@ export default function AdminPage() {
         },
       });
 
-      setStaffList(Array.isArray(response.data) ? response.data : []);
+      setStaffList(Array.isArray(response.data?.data) ? response.data.data : []);
     } catch (err) {
       console.error(err);
       setStaffList([]);
