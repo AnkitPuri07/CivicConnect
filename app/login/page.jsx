@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ui/Toast";
+import { decodeJwt } from "@/lib/auth-context";
 import axios from "axios";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
@@ -30,16 +31,17 @@ export default function LoginPage() {
 
     try {
       const response = await axios.post(`${API}/api/auth/login`, { email, password });
-      const { token, user } = response.data;
+      const jwtToken = response.data?.data?.token;
+      const claims = jwtToken ? decodeJwt(jwtToken) : null;
 
-      if (token) {
-        localStorage.setItem("jwt_token", token);
-        axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-        if (user) localStorage.setItem("user_data", JSON.stringify(user));
+      if (jwtToken) {
+        localStorage.setItem("jwt_token", jwtToken);
+        axios.defaults.headers.common["Authorization"] = `Bearer ${jwtToken}`;
       }
 
       toast.success("Welcome back!");
-      router.push("/track");
+      const role = claims?.role;
+      router.push(role === "ADMIN" ? "/admin" : role === "STAFF" ? "/staff" : "/track");
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || "Login failed. Please try again.";
       setError(errorMsg);

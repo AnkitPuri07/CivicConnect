@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import Link from "next/link";
 import { FiMail, FiLock, FiEye, FiEyeOff, FiAlertCircle } from "react-icons/fi";
+import { decodeJwt } from "@/lib/auth-context";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -28,10 +29,15 @@ export default function StaffLoginPage() {
         password,
       });
 
-      if (response.data.token && response.data.staffId) {
-        localStorage.setItem("staff_token", response.data.token);
-        localStorage.setItem("staff_id", response.data.staffId);
+      const jwtToken = response.data?.data?.token;
+      const claims = jwtToken ? decodeJwt(jwtToken) : null;
+
+      if (jwtToken && claims?.role === "STAFF") {
+        localStorage.setItem("staff_token", jwtToken);
+        if (claims.userId != null) localStorage.setItem("staff_id", String(claims.userId));
         router.push("/staff");
+      } else {
+        setError("This account does not have staff access.");
       }
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Please try again.");

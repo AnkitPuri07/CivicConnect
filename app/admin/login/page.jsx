@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import Link from "next/link";
 import { FiMail, FiLock, FiEye, FiEyeOff, FiAlertCircle } from "react-icons/fi";
+import { decodeJwt } from "@/lib/auth-context";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -28,10 +29,15 @@ export default function AdminLoginPage() {
         password,
       });
 
-      if (response.data.token) {
-        localStorage.setItem("admin_token", response.data.token);
-        axios.defaults.headers.common["Authorization"] = `Bearer ${response.data.token}`;
+      const jwtToken = response.data?.data?.token;
+      const claims = jwtToken ? decodeJwt(jwtToken) : null;
+
+      if (jwtToken && claims?.role === "ADMIN") {
+        localStorage.setItem("admin_token", jwtToken);
+        axios.defaults.headers.common["Authorization"] = `Bearer ${jwtToken}`;
         router.push("/admin");
+      } else {
+        setError("This account does not have admin access.");
       }
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Please try again.");
